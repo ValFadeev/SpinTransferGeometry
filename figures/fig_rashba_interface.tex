@@ -1,0 +1,31 @@
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={paper layout,group size=2 by 1},paper plot,
+]
+\nextgroupplot[
+    title={(a) Cartan radii of the Rashba barrier},
+    factor stages,ylabel={Weyl coordinate},
+    legend pos=north west,
+]
+\addplot[blue!70!black,very thick,mark=*] table[col sep=comma,x=stage,y=lambda_1]
+    {figures/data/rashba_interface_factors.csv};
+\addlegendentry{$\lambda_1$}
+\addplot[red!75!black,thick,dashed,mark=square*] table[col sep=comma,x=stage,y=lambda_2]
+    {figures/data/rashba_interface_factors.csv};
+\addlegendentry{$\lambda_2$}
+\nextgroupplot[
+    title={(b) Spin density and spin current density},
+    factor stages,ylabel={normalised components},
+    legend pos=south west,
+]
+\addplot[blue!70!black,thick,mark=*] table[col sep=comma,x=stage,y=density_x]
+    {figures/data/rashba_interface_factors.csv};
+\addlegendentry{$S_x(0)$}
+\addplot[red!75!black,thick,dashed,mark=square*] table[col sep=comma,x=stage,y=density_z]
+    {figures/data/rashba_interface_factors.csv};
+\addlegendentry{$S_z(0)$}
+\addplot[black,thick,dotted,mark=triangle*] table[col sep=comma,x=stage,y=flow_y]
+    {figures/data/rashba_interface_factors.csv};
+\addlegendentry{$j_{L,y}$}
+\end{groupplot}
+\end{tikzpicture}

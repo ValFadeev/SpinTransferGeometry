@@ -1,0 +1,38 @@
+\pgfplotsset{
+    paper plot/.style={
+        scale only axis,
+        width=0.38\textwidth,
+        height=0.235\textwidth,
+        label style={font=\footnotesize},
+        tick label style={font=\scriptsize},
+        title style={font=\small},
+        legend style={font=\scriptsize},
+        legend cell align=left,
+        grid=major,
+        major grid style={draw=gray!30},
+    },
+    group/paper layout/.style={
+        /pgfplots/group/group size=2 by 2,
+        /pgfplots/group/horizontal sep=2.05cm,
+        /pgfplots/group/vertical sep=1.65cm,
+    },
+    factor stages/.style={
+        xlabel={factorisation stage},
+        xmin=-0.07,xmax=3.07,xtick={0,1,2,3},
+        xticklabels={$\mathbf{1}$,$\mathbf{N}$,$\mathbf{AN}$,$\mathbf{KAN}$},
+        mark size=1.8pt,mark options={solid},
+    },
+}
+
+% Layer normals run to the right. A vertical stroke denotes a delta potential.
+\tikzset{
+    stack/.style={font=\small,>=stealth},
+    nm lead/.style={fill=gray!12}, spacer/.style={fill=blue!10},
+    magnetic slab/.style={fill=orange!24}, pt slab/.style={fill=blue!18},
+    moment/.style={->,line width=1.1pt,red!65!black},
+    crystal axis/.style={<->,line width=1pt,violet!80!black},
+    delta plane/.style={line width=1.7pt,black!75},
+}
+\newcommand{\filmregion}[4]{%
+    \draw[#3,draw=black!60,line width=0.45pt] (#1,-0.3) rectangle (#2,0.3);
+    \node at ({(#1+#2)/2},0) {#4};}

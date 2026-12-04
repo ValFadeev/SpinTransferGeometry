@@ -1,0 +1,59 @@
+\begin{tikzpicture}
+\pgfplotstableread[col sep=comma]{figures/data/magnetic_barrier_discs.csv}\discdata
+\pgfplotstablegetrowsof{\discdata}
+\pgfmathtruncatemacro{\lastrow}{\pgfplotsretval-1}
+\def\discvalue#1#2#3{\pgfplotstablegetelem{#1}{#2}\of\discdata\edef#3{\pgfplotsretval}}
+\discvalue{\lastrow}{up_re}{\upre}
+\discvalue{\lastrow}{up_im}{\upim}
+\discvalue{\lastrow}{down_re}{\downre}
+\discvalue{\lastrow}{down_im}{\downim}
+\discvalue{\lastrow}{mix_re}{\mixre}
+\discvalue{\lastrow}{mix_im}{\mixim}
+\pgfmathsetmacro{\upangle}{atan2(\upim,\upre)}
+\pgfmathsetmacro{\downangle}{atan2(\downim,\downre)}
+% Finite widths are sampled every 0.05, starting at zero.
+\discvalue{20}{mix_re}{\onere}
+\discvalue{20}{mix_im}{\oneim}
+\discvalue{40}{mix_re}{\twore}
+\discvalue{40}{mix_im}{\twoim}
+\pgfmathsetmacro{\fixedradius}{veclen(\twore-1,\twoim)}
+\begin{groupplot}[
+    group style={paper layout,group size=2 by 1},paper plot,
+    width=0.36\textwidth,height=0.36\textwidth,axis equal image,
+    ymin=-1.22,ymax=1.22,ytick={-1,1},grid=none,clip=false,
+    axis lines=middle,axis line style={gray!65,->},
+    tick style={gray!70},tick align=outside,
+    every axis plot/.append style={no marks},
+]
+\nextgroupplot[title={(a) Reflection amplitudes},xmin=-1.22,xmax=1.22,
+    xtick={-1,1},xlabel={$\mathrm{Re}\,r$},ylabel={$\mathrm{Im}\,r$}]
+\addplot[gray!65,dashed,domain=0:360,samples=121] ({cos(x)},{sin(x)});
+\draw[gray!75,densely dotted] (axis cs:\upre,\upim) -- (axis cs:0,0) -- (axis cs:\downre,\downim);
+\addplot[gray,->,domain=\upangle:\downangle,samples=20] ({0.45*cos(x)},{0.45*sin(x)});
+\node[font=\footnotesize] at (axis cs:0.13,-0.55) {$\delta$};
+\addplot[blue!70!black,very thick] table[x=up_re,y=up_im] {\discdata};
+\addplot[red!75!black,thick,dashed] table[x=down_re,y=down_im] {\discdata};
+\fill[blue!70!black] (axis cs:\upre,\upim) circle (1.5pt)
+    node[below left,font=\footnotesize] {$r_+^\infty$};
+\fill[red!75!black] (axis cs:\downre,\downim) circle (1.5pt)
+    node[below right,font=\footnotesize] {$r_-^\infty$};
+\fill (axis cs:0,0) circle (1.3pt) node[above left,font=\scriptsize] {$L=0$};
+\nextgroupplot[title={(b) Reflection mixing conductance},xmin=-0.22,xmax=2.22,
+    xtick={2},xlabel={$\mathrm{Re}\,g_r$},ylabel={$\mathrm{Im}\,g_r$}]
+\addplot[gray!65,dashed,domain=0:360,samples=121] ({1+cos(x)},{sin(x)});
+\addplot[gray,densely dotted,domain=0:360,samples=121]
+    ({1+\fixedradius*cos(x)},{\fixedradius*sin(x)});
+\draw[gray!85] (axis cs:0,0) -- (axis cs:\mixre,\mixim) coordinate[pos=.64] (chordmid);
+\draw[gray!85,->] (axis cs:0,0) -- (chordmid);
+\node[below left,font=\scriptsize] at (axis cs:0,0) {$0$};
+\addplot[teal!70!black,very thick] table[x=mix_re,y=mix_im] {\discdata};
+\fill[teal!70!black] (axis cs:1,0) circle (1.4pt)
+    node[below,font=\scriptsize] {$1\ (L=0)$};
+\fill[teal!70!black] (axis cs:\onere,\oneim) circle (1.4pt)
+    node[above right,inner sep=1pt,font=\scriptsize] {$L=1$};
+\fill[teal!70!black] (axis cs:\twore,\twoim) circle (1.4pt)
+    node[right,font=\scriptsize] {$L=2$};
+\fill[teal!70!black] (axis cs:\mixre,\mixim) circle (1.5pt)
+    node[above left,inner sep=2pt,font=\scriptsize] {$L\to\infty$};
+\end{groupplot}
+\end{tikzpicture}

@@ -1,0 +1,58 @@
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={paper layout},paper plot,
+]
+\nextgroupplot[
+    title={(a) Magnetic barrier: attenuation},
+    xlabel={barrier width $L$},ylabel={Weyl coordinate},
+    xmin=0,xmax=4,legend pos=north west,
+]
+\addplot[blue!70!black,very thick] table[col sep=comma,x=width,y=lambda_1]
+    {figures/data/magnetic_barrier.csv};
+\addlegendentry{$\lambda_1$}
+\addplot[red!75!black,thick,dashed] table[col sep=comma,x=width,y=lambda_2]
+    {figures/data/magnetic_barrier.csv};
+\addlegendentry{$\lambda_2$}
+\nextgroupplot[
+    title={(b) Torque and particle transmission},
+    xlabel={barrier width $L$},ylabel={torque / transmission},
+    xmin=0,xmax=4,ymin=-1,ymax=1.05,
+    legend style={at={(0.5,0.98)},anchor=north,legend columns=3},
+]
+\addplot[blue!70!black,thick] table[col sep=comma,x=width,y=torque_x]
+    {figures/data/magnetic_barrier.csv};
+\addlegendentry{$\widetilde\tau_x$}
+\addplot[red!75!black,thick,dashed] table[col sep=comma,x=width,y=torque_y]
+    {figures/data/magnetic_barrier.csv};
+\addlegendentry{$\widetilde\tau_y$}
+\addplot[black,thick,dotted] table[col sep=comma,x=width,y=transmission]
+    {figures/data/magnetic_barrier.csv};
+\addlegendentry{$\mathcal T$}
+\nextgroupplot[
+    title={(c) Cartan radii at $L=2$},
+    factor stages,ylabel={Weyl coordinate},
+    legend pos=north west,
+]
+\addplot[blue!70!black,very thick,mark=*] table[col sep=comma,x=stage,y=lambda_1]
+    {figures/data/magnetic_barrier_factors.csv};
+\addlegendentry{$\lambda_1$}
+\addplot[red!75!black,thick,dashed,mark=square*] table[col sep=comma,x=stage,y=lambda_2]
+    {figures/data/magnetic_barrier_factors.csv};
+\addlegendentry{$\lambda_2$}
+\nextgroupplot[
+    title={(d) Transmitted spin at $L=2$},
+    factor stages,ylabel={transmitted polarisation},
+    ymin=-1.1,ymax=1.1,
+    legend style={at={(0.98,0.98)},anchor=north east,legend columns=3},
+]
+\addplot[blue!70!black,thick,mark=*] table[col sep=comma,x=stage,y=px]
+    {figures/data/magnetic_barrier_factors.csv};
+\addlegendentry{$S_{t,x}$}
+\addplot[red!75!black,thick,dashed,mark=square*] table[col sep=comma,x=stage,y=py]
+    {figures/data/magnetic_barrier_factors.csv};
+\addlegendentry{$S_{t,y}$}
+\addplot[green!40!black,thick,dashdotted,mark=triangle*] table[col sep=comma,x=stage,y=pz]
+    {figures/data/magnetic_barrier_factors.csv};
+\addlegendentry{$S_{t,z}$}
+\end{groupplot}
+\end{tikzpicture}

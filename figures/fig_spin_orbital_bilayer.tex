@@ -1,0 +1,54 @@
+\begin{tikzpicture}
+\pgfplotstableread[col sep=comma]{figures/data/bilayer_factors.csv}\bilayerfactors
+\pgfplotstableread[col sep=comma]{figures/data/bilayer_profile.csv}\bilayerprofile
+\begin{groupplot}[
+    group style={paper layout},paper plot,
+    legend style={draw=none,fill=none},
+    orbital/.style={blue!70!black,thick},
+    spin/.style={red!75!black,thick},
+    off/.style={black,dashed,thick},
+    slab/.style={xmin=-0.75,xmax=1,xtick={-0.75,0,0.5,1},xlabel={position $k_z z$}},
+]
+\nextgroupplot[
+    factor stages,title={(a) Transmission spectrum},ylabel={Cartan radius},
+    ymin=0,ymax=1.13,ytick={0,0.3,0.6,0.9},
+]
+\addplot[blue!75!black,thick,mark=*] table[x=stage,y=lambda1] {\bilayerfactors};
+\addplot[red!75!black,thick,dashed,mark=square*] table[x=stage,y=lambda2] {\bilayerfactors};
+\addplot[green!40!black,thick,dashdotted,mark=triangle*] table[x=stage,y=lambda3] {\bilayerfactors};
+\addplot[violet,thick,dotted,mark=diamond*] table[x=stage,y=lambda4] {\bilayerfactors};
+\addplot[orange!80!black,thick,dashed,mark=o] table[x=stage,y=lambda5] {\bilayerfactors};
+\addplot[black,thick,mark=+] table[x=stage,y=lambda6] {\bilayerfactors};
+\nextgroupplot[
+    factor stages,title={(b) Pt-side lead plane},ylabel={density response},
+    ymin=-0.12,ymax=0.045,ytick={-0.1,-0.05,0},legend pos=south west,
+    yticklabel style={/pgf/number format/fixed},
+]
+\addplot[orbital,mark=*] table[x=stage,y=left_Ly] {\bilayerfactors};
+\addlegendentry{$\delta L_y$}
+\addplot[spin,dashed,mark=square*] table[x=stage,y=left_sigma_y] {\bilayerfactors};
+\addlegendentry{$\delta S_y$}
+\nextgroupplot[
+    slab,title={(c) Orbital density},ylabel={$\delta L_y(z)$},
+    ymin=-0.19,ymax=0.16,ytick={-0.15,0,0.15},legend pos=north west,
+]
+\draw[gray,densely dotted] (axis cs:0,-0.19)--(axis cs:0,0.16);
+\addplot[orbital] table[x=z,y=Ly_SOC] {\bilayerprofile};
+\addlegendentry{SOC on}
+\addplot[off] table[x=z,y=Ly_no_SOC] {\bilayerprofile};
+\addlegendentry{SOC off}
+\node[font=\scriptsize] at (rel axis cs:0.20,0.10) {Pt-like};
+\node[font=\scriptsize] at (rel axis cs:0.73,0.10) {Co-like};
+\nextgroupplot[
+    slab,title={(d) Spin density},ylabel={$\delta S_y(z)$},
+    ymin=-0.003,ymax=0.032,ytick={0,0.01,0.02,0.03},
+    scaled y ticks=false,yticklabel style={/pgf/number format/fixed},
+    legend style={at={(0.48,0.40)},anchor=center},
+]
+\draw[gray,densely dotted] (axis cs:0,-0.003)--(axis cs:0,0.032);
+\addplot[spin] table[x=z,y=sigma_y_SOC] {\bilayerprofile};
+\addlegendentry{SOC on}
+\addplot[off] table[x=z,y=sigma_y_no_SOC] {\bilayerprofile};
+\addlegendentry{SOC off}
+\end{groupplot}
+\end{tikzpicture}

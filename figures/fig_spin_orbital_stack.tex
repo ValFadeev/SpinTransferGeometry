@@ -1,0 +1,13 @@
+\begin{tikzpicture}[stack]
+    \filmregion{0}{1.6}{nm lead}{NM lead}
+    \filmregion{1.6}{3.85}{pt slab}{Pt-like}
+    \filmregion{3.85}{6.65}{magnetic slab}{Co-like}
+    \filmregion{6.65}{8.25}{nm lead}{NM lead}
+    \draw[delta plane] (3.85,-0.33)--(3.85,0.49);
+    \node[above] at (3.85,0.46) {orbital Rashba layer};
+    \draw[moment] (5.98,-0.21)--(5.98,0.23);
+    \node[below] at (1.6,-0.32) {$-L_{\rm Pt}$};
+    \node[below] at (3.85,-0.32) {$z=0$};
+    \node[below] at (6.65,-0.32) {$L_{\rm Co}$};
+    \draw[->,thin] (0.18,0.39)--(0.18,0.84) node[right] {$x$};
+\end{tikzpicture}

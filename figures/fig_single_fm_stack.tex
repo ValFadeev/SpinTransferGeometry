@@ -1,0 +1,17 @@
+\begin{tikzpicture}[stack]
+    \node[anchor=west] at (0,0.63) {(a) Finite layer};
+    \filmregion{0}{1.05}{nm lead}{NM}
+    \filmregion{1.05}{2.55}{magnetic slab}{}
+    \filmregion{2.55}{3.60}{nm lead}{NM}
+    \node at (1.50,0) {FM};
+    \draw[moment] (2.17,-0.17)--(2.02,0.20);
+    \node[below] at (1.05,-0.32) {$x=0$};
+    \node[below] at (2.55,-0.32) {$L$};
+    \begin{scope}[xshift=4.1cm]
+        \node[anchor=west] at (0,0.63) {(b) Magnetic delta layer};
+        \filmregion{0}{1.65}{nm lead}{NM}
+        \filmregion{1.65}{3.30}{nm lead}{NM}
+        \draw[delta plane] (1.65,-0.34)--(1.65,0.34);
+        \node[below] at (1.65,-0.32) {$x=0$};
+    \end{scope}
+\end{tikzpicture}

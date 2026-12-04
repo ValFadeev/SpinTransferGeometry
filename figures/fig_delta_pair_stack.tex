@@ -1,0 +1,10 @@
+\begin{tikzpicture}[stack]
+    \filmregion{0}{1.6}{nm lead}{NM lead}
+    \filmregion{1.6}{4.6}{spacer}{spacer}
+    \filmregion{4.6}{6.2}{nm lead}{NM lead}
+    \foreach \x in {1.6,4.6} \draw[delta plane] (\x,-0.33)--(\x,0.33);
+    \draw[moment] (1.6,0.35)--(1.6,0.90) node[right] {$+\hat{\bm z}$};
+    \draw[moment] (4.6,0.58)--(4.03,0.58) node[left] {$-\hat{\bm x}$};
+    \node[below] at (1.6,-0.32) {$x=0$};
+    \node[below] at (4.6,-0.32) {$L$};
+\end{tikzpicture}

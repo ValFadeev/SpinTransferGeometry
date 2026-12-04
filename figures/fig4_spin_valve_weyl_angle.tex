@@ -1,0 +1,17 @@
+\begin{tikzpicture}
+\begin{axis}[
+    paper plot,
+    xlabel={analyser angle $\theta_2/\pi$},
+    ylabel={Weyl coordinate},
+    xmin=0,xmax=1,xtick={0,0.25,0.5,0.75,1},
+    ymin=0,ymax=0.56,ytick={0,0.1,0.2,0.3,0.4,0.5},
+    legend style={at={(0.04,0.52)},anchor=west},
+]
+\addplot[blue!70!black,very thick] table[col sep=comma, x=angle_over_pi, y=lambda_1] {figures/data/lead_fm_nm_fm_lead_angle.csv};
+\addlegendentry{$\lambda_1$}
+\addplot[red!75!black,thick,dashed] table[col sep=comma, x=angle_over_pi, y=lambda_2] {figures/data/lead_fm_nm_fm_lead_angle.csv};
+\addlegendentry{$\lambda_2$}
+\addplot[black,thick,dotted] table[col sep=comma, x=angle_over_pi, y=delta_lambda] {figures/data/lead_fm_nm_fm_lead_angle.csv};
+\addlegendentry{$\lambda_1-\lambda_2$}
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[stack]
+    \filmregion{0}{1.7}{nm lead}{NM lead}
+    \filmregion{1.7}{5.6}{magnetic slab}{magnetic insulator}
+    \filmregion{5.6}{7.3}{nm lead}{NM lead}
+    \draw[dashed,line width=1pt,violet!80!black] (1.7,-0.34)--(1.7,0.54);
+    \node[above] at (1.7,0.49) {Rashba layer (if present)};
+    \draw[moment] (4.1,0.59)--(4.76,0.59) node[right] {$\bm m=\hat{\bm z}$};
+    \node[below] at (1.7,-0.32) {$z=0$};
+    \node[below] at (5.6,-0.32) {$L$};
+\end{tikzpicture}

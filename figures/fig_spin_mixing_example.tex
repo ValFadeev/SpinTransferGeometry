@@ -1,0 +1,59 @@
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={paper layout},paper plot,
+]
+\nextgroupplot[
+    title={(a) Pure-exchange layer},
+    xlabel={signed exchange strength $\zeta$},
+    ylabel={Weyl coordinate},
+    legend pos=south east,
+]
+\addplot[blue!70!black,very thick] table[col sep=comma,x=zeta,y=lambda_1]
+    {figures/data/spin_mixing_sheet.csv};
+\addlegendentry{$\lambda_1=\lambda_2$}
+\addplot[only marks,mark=*,red!75!black] coordinates
+    {(-0.5,0.4812118251) (0.5,0.4812118251)};
+\nextgroupplot[
+    title={(b) Transmitted spin},
+    xlabel={signed exchange strength $\zeta$},
+    ylabel={transmitted polarisation},
+    ymin=-1.1,ymax=1.1,
+    legend pos=south east,
+]
+\addplot[blue!70!black,thick] table[col sep=comma,x=zeta,y=px]
+    {figures/data/spin_mixing_sheet.csv};
+\addlegendentry{$S_{t,x}$}
+\addplot[red!75!black,very thick] table[col sep=comma,x=zeta,y=py]
+    {figures/data/spin_mixing_sheet.csv};
+\addlegendentry{$S_{t,y}$}
+\addplot[only marks,mark=*,red!75!black] coordinates {(-0.5,-0.8) (0.5,0.8)};
+\nextgroupplot[
+    title={(c) Noncollinear pair},
+    factor stages,
+    ylabel={Weyl coordinate},
+    legend pos=north west,
+]
+\addplot[blue!70!black,very thick,mark=*] table[col sep=comma,x=stage,y=lambda_1]
+    {figures/data/spin_mixing_factor_path.csv};
+\addlegendentry{$\lambda_1$}
+\addplot[red!75!black,thick,dashed,mark=square*] table[col sep=comma,x=stage,y=lambda_2]
+    {figures/data/spin_mixing_factor_path.csv};
+\addlegendentry{$\lambda_2$}
+\nextgroupplot[
+    title={(d) Transmitted spin of the pair},
+    factor stages,
+    ylabel={transmitted polarisation},
+    ymin=-1.1,ymax=1.1,
+    legend style={at={(0.97,0.015)},anchor=south east,legend columns=3},
+]
+\addplot[blue!70!black,thick,mark=*] table[col sep=comma,x=stage,y=px]
+    {figures/data/spin_mixing_factor_path.csv};
+\addlegendentry{$S_{t,x}$}
+\addplot[red!75!black,thick,mark=square*] table[col sep=comma,x=stage,y=py]
+    {figures/data/spin_mixing_factor_path.csv};
+\addlegendentry{$S_{t,y}$}
+\addplot[green!45!black,thick,mark=triangle*] table[col sep=comma,x=stage,y=pz]
+    {figures/data/spin_mixing_factor_path.csv};
+\addlegendentry{$S_{t,z}$}
+\end{groupplot}
+\end{tikzpicture}

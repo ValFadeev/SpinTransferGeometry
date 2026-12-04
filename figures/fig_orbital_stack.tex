@@ -1,0 +1,14 @@
+\begin{tikzpicture}[stack]
+    \filmregion{0}{1.65}{nm lead}{lead}
+    \filmregion{1.65}{4.85}{spacer}{isotropic spacer}
+    \filmregion{4.85}{6.5}{nm lead}{lead}
+    \foreach \x in {1.65,4.85} \draw[delta plane] (\x,-0.34)--(\x,0.35);
+    \draw[crystal axis] (1.23,0.67)--(2.07,0.67) node[right] {$\hat{\bm z}$};
+    \draw[crystal axis] (4.57,0.39)--(5.13,0.95);
+    \draw[thin,gray] (4.85,0.67)--(5.55,0.67);
+    \draw[thin] (5.13,0.67) arc[start angle=0,end angle=45,radius=0.28cm];
+    \node[right] at (5.18,0.87) {$45^\circ$};
+    \node[left] at (4.61,0.86) {$\hat{\bm n}$};
+    \node[below] at (1.65,-0.32) {$z=0$};
+    \node[below] at (4.85,-0.32) {$L$};
+\end{tikzpicture}
